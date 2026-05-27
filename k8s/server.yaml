@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server-k8s-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: server-k8s
+  template:
+    metadata:
+      labels:
+        app: server-k8s
+    spec:
+      containers:
+      - name: server
+        image: louisasimhi/server-k8s:latest 
+        ports:
+          - containerPort: 5000
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        env:
+          - name: REDIS_HOST
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: REDIS_HOST
+          - name: REDIS_PORT
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: REDIS_PORT
+          - name: PGUSER
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: PGUSER
+          - name: PGHOST
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: PGHOST
+          - name: PGDATABASE
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: PGDATABASE
+          - name: PGPASSWORD
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: PGPASSWORD
+          - name: PGPORT
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: PGPORT             

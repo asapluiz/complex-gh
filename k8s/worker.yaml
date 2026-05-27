@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-k8s-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker-k8s
+  template:
+    metadata:
+      labels:
+        app: worker-k8s
+    spec:
+      containers:
+      - name: worker
+        image: louisasimhi/worker-k8s:latest 
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        env:
+          - name: REDIS_HOST
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: REDIS_HOST
+          - name: REDIS_PORT
+            valueFrom:
+              configMapKeyRef:
+                name: app-k8s-configmap
+                key: REDIS_PORT
